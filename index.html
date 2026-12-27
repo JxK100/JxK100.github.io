@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humble Brothers apps</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f4;--ink:#10231d;--soft:#4c625a;--line:#c5d3cd;--act:#0b6b50;--on:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1c18;--ink:#e6f0ec;--soft:#9db3aa;--line:#2c443b;--act:#5fd3a8;--on:#07140f;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Bricolage Grotesque',system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:48px 20px}
+h1{font-size:clamp(2.4rem,9vw,4.5rem);line-height:1;margin:0 0 12px}
+p{margin:0 0 8px;color:var(--soft)}
+input{width:100%;margin:28px 0 8px;padding:12px 14px;font:inherit;color:inherit;background:transparent;border:2px solid var(--line);border-radius:8px}
+article{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:24px 0;border-bottom:1px solid var(--line)}
+article div{flex:1;min-width:180px}
+h2{margin:0;font-size:1.4rem}
+a.get{background:var(--act);color:var(--on);text-decoration:none;font-weight:800;padding:10px 20px;border-radius:8px}
+.logo{width:72px;height:72px;border-radius:16px;object-fit:cover;background:var(--act);color:var(--on);display:grid;place-items:center;font-size:2rem;font-weight:800}
+.ad{margin-top:32px;min-height:110px;border:2px dashed var(--line);border-radius:8px;display:grid;place-items:center;color:var(--soft)}
+footer{margin-top:40px;color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<h1>Humble Brothers apps</h1>
+<p>Free apps and games made by Ehasan Khan.</p>
+<input id="q" type="search" placeholder="Search apps" aria-label="Search apps">
+<div id="list"></div>
+<p id="none" hidden>No app matches that name.</p>
+<aside class="ad" aria-label="Advertisement">
+  <!-- Replace the text below with your ad code -->
+  Ad space
+</aside>
+<footer>© Humble Brothers</footer>
+</main>
+<script>
+// Add your apps here. Copy one block for each new app.
+const apps = [
+  {
+    name: "Red Hand Fight",
+    about: "A fighting game: the red-handed hero against a villain.",
+    version: "1.0",
+    logo: "",   // image file name, e.g. "redhand.png"
+    link: ""   // paste your download or play link here
+  }
+];
+
+const list = document.getElementById("list");
+function show(text = "") {
+  const found = apps.filter(a => a.name.toLowerCase().includes(text.toLowerCase()));
+  list.innerHTML = found.map(a => `
+    <article>
+      ${a.logo ? `<img class="logo" src="${a.logo}" alt="${a.name} logo">` : `<span class="logo" aria-hidden="true">${a.name[0]}</span>`}
+      <div><h2>${a.name}</h2><p>${a.about}</p><p>Version ${a.version}</p></div>
+      ${a.link ? `<a class="get" href="${a.link}">Get app</a>` : "<p>Coming soon</p>"}
+    </article>`).join("");
+  document.getElementById("none").hidden = found.length > 0;
+}
+document.getElementById("q").addEventListener("input", e => show(e.target.value));
+show();
+</script>
+</body>
+</html>
